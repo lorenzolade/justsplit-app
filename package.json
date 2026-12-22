@@ -1,0 +1,15 @@
+{
+  "name": "justsplit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Account-free, ephemeral group expense splitter on Cloudflare Workers + D1",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "node test/dev-server.mjs",
+    "stamp": "node test/stamp.mjs",
+    "test": "node --test test/*.test.mjs",
+    "deploy": "npx wrangler deploy"
+  }
+}

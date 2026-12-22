@@ -1,0 +1,38 @@
+{
+  // JustSplit: one Worker answering /justsplit* on every host routed to it.
+  "name": "justsplit",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+
+  // public/justsplit/ is served at /justsplit/. The Worker runs first on every
+  // request: the API, the app shell (Open Graph tags for group links) and the
+  // no-cache headers on HTML and modules all live in src/worker.js.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "none"
+  },
+
+  // Replace database_id with the one `npx wrangler d1 create justsplit` prints.
+  "d1_databases": [
+    { "binding": "JUSTSPLIT_DB", "database_name": "justsplit", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ],
+
+  // Serves the app at https://justsplit.<your-subdomain>.workers.dev/justsplit
+  "workers_dev": true,
+
+  // Your own domain(s), on this path only; the rest of the site is untouched.
+  // "routes": [
+  //   { "pattern": "example.com/justsplit*", "zone_name": "example.com" }
+  // ],
+
+  // Optional: run near the D1 primary instead of near the user (a write is
+  // several D1 round trips in a row). Pick the cloud region closest to it.
+  // "placement": { "region": "aws:eu-west-3" },
+
+  // Housekeeping (expiry, deletion after the grace period, stale counters).
+  "triggers": { "crons": ["17 * * * *"] },
+
+  "observability": { "enabled": true }
+}
